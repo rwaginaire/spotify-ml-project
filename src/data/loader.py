@@ -8,7 +8,7 @@ def load_csv(path: str | Path) -> pd.DataFrame:
     path = Path(path)
     if not path.exists():
         raise FileNotFoundError(f"CSV not found: {path}")
-    df = pd.read_csv(path)
+    df = pd.read_csv(path, index_col=0)
     return df
 
 
